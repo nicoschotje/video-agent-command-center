@@ -6,6 +6,7 @@ Current status: production-ready foundation in mock mode. The working MVP flow i
 
 ## Current Features
 
+- Preventive-maintenance benchmark dashboard for Boskalis, Van Oord, Jan De Nul, and DEME.
 - Create a video brief.
 - Generate a structured prompt plan server-side.
 - Save prompts as awaiting approval.
@@ -37,12 +38,41 @@ ALLOW_REAL_VIDEO_GENERATION=false
 ## Verification
 
 ```bash
+npm run verify
 npm run test
 npm run lint
 npm run typecheck
 npm run build
 npm run check
 ```
+
+## Preventive-Maintenance Dashboard
+
+The home page is a static, local analytical dashboard built from the supplied research PDF:
+
+```text
+Deep Research Agent Workflow (1).pdf
+```
+
+Run it locally:
+
+```bash
+npm install
+npm run dev
+```
+
+Build and verify:
+
+```bash
+npm run verify
+```
+
+The dashboard data lives in `lib/maintenance-data.ts`, and the local blueprint rules live in
+`lib/maintenance-blueprint.ts`. To update the dashboard when the research changes, extract the new
+PDF locally, update the company evidence, maturity scores, confidence labels, best practices, KPI
+notes, and source notes in those files, then run `npm run verify`. Do not add claims that are not
+supported by the supplied research, and keep inferred practices labeled with medium or low
+confidence.
 
 ## Provider Abstraction
 

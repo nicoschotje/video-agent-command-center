@@ -1,5 +1,5 @@
-import { CommandCenterDashboard } from "@/components/command-center-dashboard";
+import { MaintenanceDashboard } from "@/components/maintenance-dashboard";
 
 export default function HomePage() {
-  return <CommandCenterDashboard />;
+  return <MaintenanceDashboard />;
 }
